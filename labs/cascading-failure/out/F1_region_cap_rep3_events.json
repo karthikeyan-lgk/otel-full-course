@@ -1,0 +1,25 @@
+{
+ "maintenance": [
+  "gw-5"
+ ],
+ "active": [
+  "gw-6",
+  "gw-7",
+  "gw-1",
+  "gw-2",
+  "gw-3",
+  "gw-4"
+ ],
+ "events": [
+  {
+   "t": 225.8,
+   "node": "gw-2",
+   "event": "down"
+  },
+  {
+   "t": 252.7,
+   "node": "gw-2",
+   "event": "up"
+  }
+ ]
+}

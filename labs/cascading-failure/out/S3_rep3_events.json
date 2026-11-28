@@ -1,0 +1,95 @@
+{
+ "maintenance": [
+  "gw-5"
+ ],
+ "active": [
+  "gw-6",
+  "gw-7",
+  "gw-1",
+  "gw-2",
+  "gw-3",
+  "gw-4"
+ ],
+ "events": [
+  {
+   "t": 212.6,
+   "node": "gw-2",
+   "event": "down"
+  },
+  {
+   "t": 224.6,
+   "node": "gw-4",
+   "event": "down"
+  },
+  {
+   "t": 228.6,
+   "node": "gw-6",
+   "event": "down"
+  },
+  {
+   "t": 232.6,
+   "node": "gw-7",
+   "event": "down"
+  },
+  {
+   "t": 232.6,
+   "node": "gw-1",
+   "event": "down"
+  },
+  {
+   "t": 232.6,
+   "node": "gw-3",
+   "event": "down"
+  },
+  {
+   "t": 241.6,
+   "node": "gw-2",
+   "event": "up"
+  },
+  {
+   "t": 246.6,
+   "node": "gw-2",
+   "event": "down"
+  },
+  {
+   "t": 253.7,
+   "node": "gw-4",
+   "event": "up"
+  },
+  {
+   "t": 258.7,
+   "node": "gw-4",
+   "event": "down"
+  },
+  {
+   "t": 355.9,
+   "node": "gw-7",
+   "event": "up"
+  },
+  {
+   "t": 360.9,
+   "node": "gw-7",
+   "event": "down"
+  },
+  {
+   "t": 361.9,
+   "node": "gw-3",
+   "event": "up"
+  },
+  {
+   "t": 366.9,
+   "node": "gw-3",
+   "event": "down"
+  },
+  {
+   "t": 367.9,
+   "node": "gw-6",
+   "event": "up"
+  },
+  {
+   "t": 372.9,
+   "node": "gw-6",
+   "event": "down"
+  }
+ ]
+}
