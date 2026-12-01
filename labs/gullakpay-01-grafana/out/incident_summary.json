@@ -1,0 +1,71 @@
+{
+ "events_s_after_start": {
+  "load start": 0,
+  "bank C stops confirming": 302,
+  "bank C confirms again": 1502,
+  "load end": 1832
+ },
+ "http_5xx_ratio_max": 0.0,
+ "payments_per_s_min_max": [
+  4.5,
+  20.0
+ ],
+ "success_per_started_before": 0.99,
+ "success_per_started_during": 0.789,
+ "processing_peak": {
+  "A": 34.0,
+  "B": 28.0,
+  "C": 4876.0
+ },
+ "oldest_age_s_peak": {
+  "A": 4.3,
+  "B": 4.5,
+  "C": 1525.9
+ },
+ "oldest_age_crossed_s_after_drop": {
+  "A": {
+   "120": null,
+   "300": null
+  },
+  "B": {
+   "120": null,
+   "300": null
+  },
+  "C": {
+   "120": 133,
+   "300": 313
+  }
+ },
+ "processing_at_restore": {
+  "A": 23.0,
+  "B": 18.0,
+  "C": 4860.0
+ },
+ "processing_at_end": {
+  "A": 0.0,
+  "B": 0.0,
+  "C": 4858.0
+ },
+ "p95_completion_s_before": {
+  "C": 4.72,
+  "B": 4.7,
+  "A": 4.71
+ },
+ "p95_completion_s_overall_before": 4.71,
+ "p95_completion_s_overall_during": 4.71,
+ "p95_completion_s_by_bank_during_5m": {
+  "C": null,
+  "B": 4.71,
+  "A": 4.7
+ },
+ "client_payments": 36000,
+ "client_http_status": {
+  "202": 36000
+ },
+ "client_by_bank": {
+  "C": 7267,
+  "A": 17941,
+  "B": 10792
+ },
+ "bank_c_started_during_drop": 4858
+}
