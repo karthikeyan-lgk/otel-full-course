@@ -1,0 +1,54 @@
+{
+ "scenario": "sync",
+ "settings": {
+  "FAULT_AT": null,
+  "PLC_FLAW": "1",
+  "UPS_S": null,
+  "STATUS_DELAY": null,
+  "USER_RPS": null,
+  "CONTROL_SHARE": null,
+  "PROBE_S": null,
+  "ALERT_AFTER": null,
+  "MODE": "sync"
+ },
+ "events": [
+  {
+   "t": 60.0,
+   "event": "feed_a_lost"
+  },
+  {
+   "t": 60.0,
+   "event": "generator_not_started",
+   "reason": "PLC sensed live voltage on the line side of the feed B breaker"
+  },
+  {
+   "t": 67.0,
+   "event": "zone_b_dark"
+  },
+  {
+   "t": 69.3,
+   "event": "lb_zone_out",
+   "zone": "b"
+  },
+  {
+   "t": 73.1,
+   "event": "our_alert",
+   "zone": "a"
+  },
+  {
+   "t": 73.1,
+   "event": "our_alert",
+   "zone": "c"
+  },
+  {
+   "t": 76.1,
+   "event": "our_alert",
+   "zone": "b"
+  },
+  {
+   "t": 222.0,
+   "event": "status_page_posted",
+   "note": "lab setting, copied from Google's timestamps"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "scenario": "normal",
+ "settings": {
+  "FAULT_AT": "-1",
+  "PLC_FLAW": null,
+  "UPS_S": null,
+  "STATUS_DELAY": null,
+  "USER_RPS": null,
+  "CONTROL_SHARE": null,
+  "PROBE_S": null,
+  "ALERT_AFTER": null,
+  "MODE": "sync"
+ },
+ "events": []
+}

@@ -1,0 +1,21 @@
+Recorded runs, 2026-12-04 (lab stand-in, not Google's systems). 1 lab second stands for 1 real minute; 300 s per run,
+60 user requests/s, 30% of them control operations (lab setting). Fault at 60 s; UPS 7 s (lab setting: Google's 22:53
+feed fault to 23:00 start); status page posts 155 s after zone B goes dark (lab SETTING from Google's 06:00 and 08:35
+timestamps, never a measurement). Errors counted from t >= 70 s (after zone B is dark and out of the balancer).
+
+run     what                                   zone A errors            zone C errors            all requests
+normal  no fault                               0 / 4,409                0 / 4,397                0 / 17,342
+plc_ok  feed A lost, PLC wired right           0 / 4,465                0 / 4,397                0 / 17,368
+        -> generator started at 61 s, nothing dropped
+sync    feed A lost, PLC flaw, A and C look    1,912 / 6,503 (29.4%)    1,916 / 6,429 (29.8%)    3,922 / 16,849
+        up leases in zone B synchronously      all of them control operations; data reads all served
+cached  same failure, A and C read their own   0 / 6,376                0 / 6,538                43 / 16,880
+        zone's replica                         (the 43 were zone B's in-flight requests when it went dark)
+
+Timeline (sync and cached, lab seconds = real minutes):
+  60.0 feed A lost; generator not started (PLC sensed live voltage on the line side of the feed B breaker)
+  67.0 zone B dark (UPS empty)
+  69.3 balancer takes zone B out
+  73.1 our alert, zones A and C (sync only: 6.1 lab min after the blackout; in cached they never fail)
+  76.1 our alert, zone B (9.1 after the blackout; each probe to a dark zone waits out its 3 s timeout)
+ 222.0 stand-in status page posts (155 after the blackout, the setting)

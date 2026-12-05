@@ -111,6 +111,7 @@ latency histogram's p99, then the trace, then the gateway in the log line next t
 | [`labs/llm-prompt-caching`](labs/llm-prompt-caching/): where a changing line in the system prompt breaks prompt caching, measured with OpenTelemetry on two models | Prompt Caching Explained: One Timestamp Killed My Cache |
 | [`labs/cascading-failure`](labs/cascading-failure/): a failover onto a shared gateway pool with nodes in maintenance and lock contention; which signal moves before users feel it, and two fixes measured | Cascading Failure Explained: The Day Microsoft 365 Fell Silent |
 | [`labs/gullakpay-01-grafana`](labs/gullakpay-01-grafana/): GullakPay payments lab; build a Grafana dashboard (PromQL, a `$bank` variable, repeat by bank, oldest-waiting age) that finds payments stuck at Processing while HTTP errors stay at 0%; the finished dashboard JSON is in `dashboards/` | Grafana Tutorial: Build the Dashboard That Finds Stuck Payments |
+| [`labs/london-zones`](labs/london-zones/): one zone loses power (a sensor on the wrong side of a breaker, no generator), and zones that kept their power still fail through synchronous calls into it; spans split by source and target zone, our probe vs a status page, and a zone-local copy measured | Disaster Recovery Explained: One Zone Lost Power, Two Zones Felt It |
 
 ## Versions (pinned)
 

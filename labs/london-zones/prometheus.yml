@@ -1,0 +1,3 @@
+global: {scrape_interval: 5s}
+otlp:
+  promote_resource_attributes: [service.instance.id, service.name, cloud.availability_zone]

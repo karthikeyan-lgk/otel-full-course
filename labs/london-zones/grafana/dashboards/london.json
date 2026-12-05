@@ -1,0 +1,385 @@
+{
+ "uid": "london-zones",
+ "title": "Lab: one zone loses power (Google Cloud London stand-in)",
+ "schemaVersion": 39,
+ "time": {
+  "from": "now-30m",
+  "to": "now"
+ },
+ "refresh": "",
+ "tags": [
+  "case-study",
+  "lab"
+ ],
+ "templating": {
+  "list": [
+   {
+    "name": "scenario",
+    "type": "custom",
+    "query": "sync,cached,plc_ok,normal",
+    "current": {
+     "text": "sync",
+     "value": "sync"
+    },
+    "options": [
+     {
+      "text": "sync",
+      "value": "sync",
+      "selected": true
+     },
+     {
+      "text": "cached",
+      "value": "cached",
+      "selected": false
+     },
+     {
+      "text": "plc_ok",
+      "value": "plc_ok",
+      "selected": false
+     },
+     {
+      "text": "normal",
+      "value": "normal",
+      "selected": false
+     }
+    ]
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "timeseries",
+   "title": "User requests failing, by zone (%)",
+   "description": "Zones A and C kept their power. Lab stand-in, not Google's systems.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 12,
+      "showPoints": "never",
+      "drawStyle": "line",
+      "lineInterpolation": "smooth"
+     },
+     "max": 100,
+     "min": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "100 * (sum by (app_zone) (rate(app_user_requests_total{app_result=\"error\",app_scenario=\"$scenario\"}[15s])) or 0 * sum by (app_zone) (rate(app_user_requests_total{app_scenario=\"$scenario\"}[15s]))) / sum by (app_zone) (rate(app_user_requests_total{app_scenario=\"$scenario\"}[15s]))",
+     "legendFormat": "zone {{app_zone}}"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "timeseries",
+   "title": "Control-plane lookups timing out, by zone pair (per s)",
+   "description": "Spans: cplane.lookup with app.cplane.source_zone / target_zone. Jaeger shows each one.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 12,
+      "showPoints": "never",
+      "drawStyle": "line",
+      "lineInterpolation": "smooth"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (app_cplane_source_zone, app_cplane_target_zone) (rate(app_cplane_calls_total{app_cplane_result=\"timeout\",app_scenario=\"$scenario\"}[15s]))",
+     "legendFormat": "{{app_cplane_source_zone}} -> {{app_cplane_target_zone}}"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "timeseries",
+   "title": "Errors by request kind (per s)",
+   "description": "Data reads are served inside the zone; control operations need a lease.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 8,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {
+      "lineWidth": 2,
+      "fillOpacity": 12,
+      "showPoints": "never",
+      "drawStyle": "line",
+      "lineInterpolation": "smooth"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom"
+    },
+    "tooltip": {
+     "mode": "multi"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (app_request_kind) (rate(app_user_requests_total{app_result=\"error\",app_scenario=\"$scenario\"}[15s])) or 0 * sum by (app_request_kind) (rate(app_user_requests_total{app_scenario=\"$scenario\"}[15s]))",
+     "legendFormat": "{{app_request_kind}}"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "state-timeline",
+   "title": "Balancer health check (green = in, red = out)",
+   "description": "/health stays green in zones A and C while their control operations fail.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 8,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [],
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#ff5a52",
+        "value": null
+       },
+       {
+        "color": "#3fb950",
+        "value": 0.5
+       }
+      ]
+     },
+     "min": 0,
+     "max": 1,
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "showValue": "never",
+    "rowHeight": 0.8,
+    "mergeValues": true,
+    "alignValue": "center",
+    "legend": {
+     "showLegend": false
+    },
+    "tooltip": {
+     "mode": "single"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "lab_lb_zone_up{app_scenario=\"$scenario\"}",
+     "legendFormat": "zone {{app_zone}}"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "state-timeline",
+   "title": "Zone B facility (green = on, red = off)",
+   "description": "feed_a, feed_b_sensed (what the PLC read), generator, zone_b_power: 1 on / 0 off. 1 lab s = 1 real min.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 16,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [],
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#ff5a52",
+        "value": null
+       },
+       {
+        "color": "#3fb950",
+        "value": 0.5
+       }
+      ]
+     },
+     "min": 0,
+     "max": 1,
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "showValue": "never",
+    "rowHeight": 0.8,
+    "mergeValues": true,
+    "alignValue": "center",
+    "legend": {
+     "showLegend": false
+    },
+    "tooltip": {
+     "mode": "single"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "lab_facility_state{app_scenario=\"$scenario\",lab_facility_part!=\"ups_s\"}",
+     "legendFormat": "{{lab_facility_part}}"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "state-timeline",
+   "title": "Two clocks (orange = our alert firing / status page posted)",
+   "description": "The status-page delay is a lab setting copied from Google's timestamps, not a measurement.",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 16,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "thresholds"
+     },
+     "mappings": [],
+     "custom": {
+      "fillOpacity": 85,
+      "lineWidth": 0
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#222a35",
+        "value": null
+       },
+       {
+        "color": "#ff7a3d",
+        "value": 0.5
+       }
+      ]
+     },
+     "min": 0,
+     "max": 1,
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "options": {
+    "showValue": "never",
+    "rowHeight": 0.8,
+    "mergeValues": true,
+    "alignValue": "center",
+    "legend": {
+     "showLegend": false
+    },
+    "tooltip": {
+     "mode": "single"
+    }
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "max by (app_zone) (lab_alert_firing{app_scenario=\"$scenario\"})",
+     "legendFormat": "our alert, zone {{app_zone}}"
+    },
+    {
+     "refId": "B",
+     "expr": "lab_status_page_posted{app_scenario=\"$scenario\"}",
+     "legendFormat": "status page (lab setting: 155)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "scenario": "plc_ok",
+ "settings": {
+  "FAULT_AT": null,
+  "PLC_FLAW": "0",
+  "UPS_S": null,
+  "STATUS_DELAY": null,
+  "USER_RPS": null,
+  "CONTROL_SHARE": null,
+  "PROBE_S": null,
+  "ALERT_AFTER": null,
+  "MODE": "sync"
+ },
+ "events": [
+  {
+   "t": 60.0,
+   "event": "feed_a_lost"
+  },
+  {
+   "t": 61.0,
+   "event": "generator_started"
+  }
+ ]
+}
